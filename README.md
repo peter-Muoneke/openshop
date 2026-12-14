@@ -6,7 +6,7 @@ OpenShop is a static marketplace prototype built with plain HTML, CSS, and brows
 
 There is nothing to install or build. Open `index.html` in a browser to try it locally. For a public static site, publish the repository with GitHub Pages:
 
-1. Push the project files to the root of your GitHub repository.
+1. Push the project files to the root of your GitHub repository, keeping the `images/` folder beside `index.html`. The page uses relative `images/...` links so the photos continue to load from the published site.
 2. In the repository, open **Settings → Pages**.
 3. Choose **Deploy from a branch**, select `main` and `/(root)`, then save.
 4. Open the Pages URL GitHub provides.
