@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="OpenShop is a static marketplace demo for browsing independent products and services.">
+  <title>OpenShop — Static marketplace demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-note"><strong>Static preview</strong><span>Browser-only demo · no orders or payments</span></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="OpenShop home"><span class="brand-mark">O</span> OpenShop</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#market">Explore</a>
+        <a href="#market" data-filter-link="product">Products</a>
+        <a href="#market" data-filter-link="service">Services</a>
+        <a href="#sell">For sellers</a>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <button class="btn btn-primary btn-small" type="button" data-open-auth="signup">New profile</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Independent products and services</div>
+          <h1>Shop from makers.<br><em>Find skilled help.</em></h1>
+          <p class="hero-copy">Browse sample products and services, or try posting a local demo listing. Profiles, photos, and messages stay in this browser; nothing is published or shared.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary magnetic-btn" href="#market">Browse listings <span aria-hidden="true">→</span></a>
+            <button class="btn btn-outline magnetic-btn" type="button" data-open-auth="signup" data-signup-role="seller">Try a seller profile</button>
+          </div>
+          <div class="hero-stats">
+            <div><strong>Products</strong>Illustrative offers</div>
+            <div><strong>Services</strong>Example listings</div>
+            <div><strong>Demo data</strong>This device only</div>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <img class="hero-photo" src="images/stoneware-bowls.jpg" alt="Hand-finished glazed ceramic bowls arranged on a wooden shelf" fetchpriority="high">
+          <figcaption class="art-label">Stoneware bowls<span>Example listing photograph</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="browse" id="market">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Browse the market</div>
+            <h2>Products and services</h2>
+            <p class="section-subtitle">Explore sample offers or add a local demo listing.</p>
+          </div>
+          <button class="btn btn-outline btn-small" type="button" data-open-auth="signup" data-signup-role="seller">Add demo listing</button>
+        </div>
+        <form class="search-row" id="searchForm" role="search">
+          <label class="field-shell"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search products, services, or sellers" aria-label="Search listings"></label>
+          <label class="field-shell"><span aria-hidden="true">⌖</span>
+            <select id="categorySelect" aria-label="Filter by category">
+              <option value="all">All categories</option>
+              <option>Home &amp; living</option><option>Art &amp; crafts</option><option>Fashion</option>
+              <option>Food</option><option>Wellness</option><option>Lessons</option><option>Home services</option><option>Other</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <div class="filter-row" aria-label="Filter listing type">
+          <button class="chip active" type="button" data-type-filter="all">Everything</button>
+          <button class="chip" type="button" data-type-filter="product">Products</button>
+          <button class="chip" type="button" data-type-filter="service">Services</button>
+        </div>
+        <p class="account-note" id="storageWarning" role="status" hidden></p>
+        <p class="results-line" id="resultsLine" aria-live="polite"></p>
+        <div class="listing-grid" id="listingGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="seller-band" id="sell">
+      <div class="wrap">
+        <div class="seller-cta">
+          <div>
+            <div class="eyebrow">For sellers</div>
+            <h2>Have a product or skill to list?</h2>
+            <p>Create a seller demo profile and add a photo, description, and display price. The listing stays on this device.</p>
+          </div>
+          <button class="btn" type="button" data-open-auth="signup" data-signup-role="seller">Try seller profile <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <a class="brand" href="#" aria-label="OpenShop home"><span class="brand-mark">O</span> OpenShop</a>
+      <div class="footer-notice">This is a static demo, not a live marketplace. Profiles, listings, photos, and messages are stored only in this browser and are not shared with other people or devices. No password, payment, bank, or wallet information is needed; no transactions are processed. Example listings and stock photos are illustrative, not verified seller offers. Photos are from <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a>.</div>
+      <span>OpenShop · static demo</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="authBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      <div class="eyebrow">OpenShop static demo</div>
+      <h2 id="authTitle">Create a demo profile</h2>
+      <p class="modal-intro" id="authIntro">Profiles are not real accounts. They exist only in this browser; no password is collected.</p>
+      <div id="signupRoleChoice" class="role-choice">
+        <button class="role-option active" type="button" data-role="buyer"><strong>I'm here to shop</strong><span>Browse demo listings and try local chat.</span></button>
+        <button class="role-option" type="button" data-role="seller"><strong>I'm here to sell</strong><span>Try posting a product or service with a photo.</span></button>
+      </div>
+      <form class="form-stack" id="authForm">
+        <div class="form-field" id="nameField"><label for="authName">Display name</label><input id="authName" name="name" autocomplete="name" required maxlength="70"></div>
+        <div class="form-field"><label for="authProfileLabel">Demo profile label</label><input id="authProfileLabel" name="profileLabel" type="text" autocomplete="off" required maxlength="70" placeholder="e.g. buyer-one"></div>
+        <div class="account-note">This label is not verified. Do not enter personal information, passwords, bank details, or wallet information.</div>
+        <div class="form-error" id="authError" role="alert"></div>
+        <button class="btn btn-primary" id="authSubmit" type="submit">Create buyer demo profile</button>
+      </form>
+      <p class="switch-line" id="authSwitch">Already made a profile in this browser? <button class="text-button" type="button" data-auth-mode="login">Switch to it</button></p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="listingBackdrop" role="presentation">
+    <section class="modal wide" role="dialog" aria-modal="true" aria-labelledby="listingTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      <div class="eyebrow">Seller studio</div>
+      <h2 id="listingTitle">Create a listing</h2>
+      <p class="modal-intro">Add an item or service to this browser’s demo. Only a seller demo profile can create listings and upload photos.</p>
+      <form class="form-stack" id="listingForm">
+        <div class="form-field"><label for="listingType">What are you offering?</label><select id="listingType" required><option value="product">A product</option><option value="service">A service</option></select></div>
+        <div class="form-field"><label for="listingName">Listing title</label><input id="listingName" required maxlength="70" placeholder="e.g. Hand-thrown stoneware mug"></div>
+        <div class="form-field"><label for="listingCategory">Category</label><select id="listingCategory" required><option>Home &amp; living</option><option>Art &amp; crafts</option><option>Fashion</option><option>Food</option><option>Wellness</option><option>Lessons</option><option>Home services</option><option>Other</option></select></div>
+        <div class="form-field"><label for="listingDescription">Description</label><textarea id="listingDescription" required maxlength="500" placeholder="Tell people what makes it useful or special."></textarea></div>
+        <div class="form-field"><label for="listingPrice" id="listingPriceLabel">Product price</label><input id="listingPrice" type="number" min="0.01" max="999999999.99" step="0.01" required placeholder="e.g. 25000"><label for="listingCurrency">Listing currency</label><input id="listingCurrency" required minlength="3" maxlength="3" pattern="[A-Za-z]{3}" value="NGN" autocomplete="off">        <span class="form-hint">Enter a three-letter currency code, such as NGN, USD, or EUR. Prices are display-only; no checkout is connected.</span><label for="listingUnit">Price unit (optional)</label><input id="listingUnit" maxlength="30" placeholder="e.g. per hour"></div>
+        <fieldset class="payment-setup">
+        <legend>Payment preferences (display only)</legend>
+        <p class="payment-warning">These are labels for the demo only. No payment service is connected and no money can be sent or received. Never enter bank or wallet details here.</p>
+          <div class="payment-method-options">
+          <label class="payment-method-option"><input type="checkbox" name="listingPaymentMethod" value="card"><span><strong>Card</strong><small>Display preference only; no checkout.</small></span></label>
+          <label class="payment-method-option"><input type="checkbox" name="listingPaymentMethod" value="bank_transfer"><span><strong>Bank transfer</strong><small>Display preference only; no bank details collected.</small></span></label>
+          <label class="payment-method-option"><input type="checkbox" name="listingPaymentMethod" value="usdt"><span><strong>USDT</strong><small>Display preference only; no wallet address or transfer is handled.</small></span></label>
+          </div>
+        </fieldset>
+        <div class="form-field"><label for="listingImage">Photo</label><input id="listingImage" type="file" accept="image/jpeg,image/png,image/webp" required><span class="form-hint">Seller demo profiles only. JPG, PNG, or WebP, up to 5 MB; resized for this browser’s local storage.</span><img class="preview-image" id="imagePreview" alt="Preview of your listing photo"></div>
+        <div class="form-error" id="listingError" role="alert"></div>
+        <button class="btn btn-primary" type="submit">Save demo listing</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="detailBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      <div id="detailContent"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="inboxBackdrop" role="presentation">
+    <section class="modal chat-modal" role="dialog" aria-modal="true" aria-labelledby="inboxTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      <div class="eyebrow">OpenShop inbox</div>
+      <h2 id="inboxTitle">Your conversations</h2>
+      <p class="modal-intro">Messages are saved only in this browser. Switch between demo profiles here to try both sides of a conversation.</p>
+      <div id="inboxContent"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="ratingsBackdrop" role="presentation">
+    <section class="modal wide" role="dialog" aria-modal="true" aria-labelledby="ratingsTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      <div class="eyebrow">Buyer dashboard</div>
+      <h2 id="ratingsTitle">Seller ratings</h2>
+      <p class="modal-intro">Rate local seller demo profiles from 1 to 5 stars. You can update your rating at any time. Ratings stay in this browser and do not verify a purchase.</p>
+      <div id="ratingsContent"></div>
+    </section>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
