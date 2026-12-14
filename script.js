@@ -144,8 +144,13 @@
     }
 
     grid.innerHTML = matching.map((listing) => {
-      const media = listing.image
+      const photo = listing.image
         ? `<img src="${safeText(listing.image)}" alt="${safeText(listing.title)}" loading="lazy" decoding="async">`
+        : "";
+      const media = photo
+        ? (/^images\/[A-Za-z0-9._-]+$/.test(listing.image)
+          ? `<a class="listing-image-link" href="${safeText(listing.image)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photo: ${safeText(listing.title)}">${photo}</a>`
+          : photo)
         : '<div class="listing-placeholder" role="img" aria-label="Photo unavailable"></div>';
       const sampleTag = String(listing.id).startsWith("sample-") ? '<span class="sample-tag">Example</span>' : '<span class="sample-tag">Local demo</span>';
       return `<article class="listing-card">
@@ -383,8 +388,13 @@
     const listing = [...listings, ...samples].find((item) => item.id === id);
     if (!listing) return;
     const isExample = String(listing.id).startsWith("sample-");
-    const picture = listing.image
+    const detailPhoto = listing.image
       ? `<img class="detail-image" src="${safeText(listing.image)}" alt="${safeText(listing.title)}">`
+      : "";
+    const picture = detailPhoto
+      ? (/^images\/[A-Za-z0-9._-]+$/.test(listing.image)
+        ? `<a class="detail-image-link" href="${safeText(listing.image)}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size photo: ${safeText(listing.title)}">${detailPhoto}</a>`
+        : detailPhoto)
       : '<div class="listing-placeholder detail-image-placeholder" role="img" aria-label="Photo unavailable"></div>';
     let chatAction = "";
     if (isExample) {
